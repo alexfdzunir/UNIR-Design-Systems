@@ -5,3 +5,6 @@ dist/
 storybook-static/
 .angular/
 *.log
+
+# Carpeta temporal de la skill web-production-qa
+.qa-tmp/

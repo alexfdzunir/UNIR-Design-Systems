@@ -9,7 +9,7 @@ const BAND = {
   plugin: 'ds-agent',
   surface: 'terminal',
   component: 'AbovePrompt',
-  props: { hasSurvey: false, isWorking: false, maxRows: 40, bodyColumns: 120, scroll: { offset: 0, bodyRows: 39 }, view: {} },
+  props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 40, bodyColumns: 120, scroll: { offset: 0, bodyRows: 39 }, view: {} },
 } as const
 // Long enough for the logo, every check row and the status label.
 const SETTLED_MS = 40 * 80

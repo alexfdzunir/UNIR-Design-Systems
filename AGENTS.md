@@ -28,6 +28,7 @@ Este repositorio alberga dos sistemas de diseño de Proeduca/UNIR y las herramie
 | `skills/` | Skills de Figma y design systems para Claude y Codex (ver abajo) |
 | `tools/ds-agent/` | Banner del DS-Agent al abrir sesión: mod de Claude Code en `claude/` (activado en `.claude/settings.json`, se prueba con `claude plugin test tools/ds-agent/claude`) y hook `SessionStart` de Codex en `codex/` (registrado en `.codex/hooks.json`) |
 | `reports/figma-audit/` | Informes de auditoría de la librería PrimeOne en Figma (Markdown y HTML) |
+| `docs/zeroheight.md` | Caché de IDs de zeroheight (styleguide, categorías, páginas) para ahorrar llamadas al MCP |
 | `figma.config.json`, `figma.aem.config.json` | Configuración de Code Connect de cada sistema |
 
 ## Los dos sistemas
@@ -83,6 +84,19 @@ Las secciones válidas de cada sistema están en `CATEGORIES` de `explorer/src/a
 - Los componentes privados de una librería (prefijo `.` o `_`) no se importan por key: se instancian desde el principal de una instancia que ya los contiene.
 - La sesión del MCP puede dejar de sincronizar sin avisar y sus lecturas siguen mostrando lo escrito. En sesiones largas de escritura, pide al usuario que confirme un cambio visible tras cada bloque y nunca afirmes que algo está en el fichero solo porque el MCP lo devuelve.
 - Publicar la librería en Figma es una acción del usuario; cuando dejes cambios sin publicar, dilo.
+
+## zeroheight y el MCP
+
+El MCP de zeroheight tiene un cupo de 500 llamadas al mes compartido por todo el equipo. Trata cada llamada al servidor como gastada (lecturas, escrituras y `read-resource`); el objetivo es una lectura y una escritura por página tocada.
+
+- **Solo bajo petición.** Llama a zeroheight cuando el usuario pide leer o cambiar zeroheight. En el trabajo de código, Figma o explorador la verdad sigue siendo Figma y los tokens del repo; ahí se omiten los pasos que piden las instrucciones del servidor (`list-styleguides` → `search-pages` → `get-page` antes de generar UI, `list-token-sets` → `list-tokens` → `suggest-tokens` al escribir estilos).
+- **IDs desde la caché** (`docs/zeroheight.md`). Si falta uno, una sola `list-pages` (trae el árbol entero con los `categoryId`) y apunta en la caché lo obtenido; `list-styleguides` solo si falla el `styleguideId` de la caché. `list-releases` solo si el usuario pide una release.
+- **Presupuesto antes de llamar.** Prepara en local todo el cambio, di cuántas llamadas costará y espera el visto bueno: cada escritura se publica al instante. Para localizar qué plantillas de página contienen un texto, busca antes en `explorer/src/assets/zeroheight-pages.json` si existe (HTML publicado: sirve para localizar, no para copiar `find`).
+- **Una lectura por página:** `get-page` con `format: "editor"`. Guarda el XML en un temporal y comprueba ahí que cada `find` aparece una sola vez antes de enviarlo.
+- **Escrituras en lote:** todos los cambios de una página en un `edit-page` (hasta 100 `changes`); su respuesta (`version_id`, `content`) verifica el cambio y es la base de la siguiente edición. Página nueva: `create-page` con `content` y `hidden` en la misma llamada. Nombre, visibilidad, categoría y orden en un `update-page-metadata`; todas las categorías y navegaciones en un `update-structure`; todos los assets de una página en un `get-page-asset`.
+- **Guías, una vez por máquina:** `zeroheight://editor-instructions` y `get-tone-of-voice`, necesarios antes de escribir contenido nuevo, se guardan en `.zeroheight/editor-instructions.md` y `.zeroheight/tone-of-voice.md` (carpeta ignorada por git) y después se leen de ahí.
+- **Si una llamada falla**, corrige con el mensaje de error antes de repetir; tras un fallo de `edit-page`, relee la página una vez y rehaz los `find`.
+- **Al cerrar**, di cuántas llamadas has gastado.
 
 ## Code Connect
 

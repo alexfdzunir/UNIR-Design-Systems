@@ -8,3 +8,6 @@ storybook-static/
 
 # Carpeta temporal de la skill web-production-qa
 .qa-tmp/
+
+# Guías del MCP de zeroheight guardadas en local (ver AGENTS.md)
+.zeroheight/

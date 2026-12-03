@@ -29,6 +29,7 @@ Cualquier herramienta que lea `AGENTS.md` (Cursor, Gemini CLI, Copilot...) obtie
 - **El explorador:** las stories son la única fuente, el índice se genera solo, el iframe necesita el servidor en el 4300, la ficha sale de `catalog-meta.ts`.
 - **Figma:** naming de la librería, scopes de las primitivas, técnicas de la Plugin API, la desincronización silenciosa del MCP y las convenciones de las landings.
 - **Code Connect:** validar, publicar, el token, los lotes de AEM.
+- **zeroheight:** el cupo del MCP (500 llamadas al mes para todo el equipo) y cómo gastar el mínimo: IDs de `docs/zeroheight.md`, cambios en lote, presupuesto antes de llamar y recuento al cerrar.
 - **Qué skill usar** para auditar, generar componentes, documentar, sincronizar tokens, pasar de Figma a código o diseñar variables.
 - **Cuándo está terminado** un cambio.
 

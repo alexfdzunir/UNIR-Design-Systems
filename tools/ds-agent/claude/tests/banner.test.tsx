@@ -46,6 +46,12 @@ function world(on: On, files: Record<string, string>, { isFigmaUp = true, offlin
 
 const DS_REPO = { [`${ROOT}/AGENTS.md`]: AGENTS, [`${ROOT}/package.json`]: PACKAGE }
 
+/** Rows of the banner's own Box: the first Box is the band, which holds the banner's part and the world's. */
+async function bannerRows(ui: { findAll: (query: { type: string }) => Promise<{ children: unknown[] }[]> }) {
+  const [, banner] = await ui.findAll({ type: 'Box' })
+  return banner?.children
+}
+
 describe('DS-Agent banner', () => {
   test('opens in the DS repo and settles on CONECTADO with real checks', async ($, on) => {
     const clock = mock.clock(on)
@@ -114,5 +120,46 @@ describe('DS-Agent banner', () => {
 
     expect(await ui.find({ type: 'Text', text: '◆ DS-AGENT' })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: /██/ })).toBeUndefined()
+  })
+
+  test('lists the checks under a one-line logo in an 8-row band (32-row fullscreen terminal)', async ($, on) => {
+    const clock = mock.clock(on)
+    world(on, DS_REPO)
+    await $.session.start({ cwd: ROOT, surface: 'terminal', isInteractive: true })
+    const ui = await $.ui.mount({ ...BAND, props: { ...BAND.props, maxRows: 8, scroll: { offset: 0, bodyRows: 7 } } })
+    await clock.advance(SETTLED_MS)
+
+    expect(await ui.find({ type: 'Text', text: '◆ DS-AGENT' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: /7 cargadas/ })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: /██/ })).toBeUndefined()
+    expect(await bannerRows(ui)).toHaveLength(8)
+  })
+
+  test('fits a 2-row band (20-row fullscreen terminal) in a strip', async ($, on) => {
+    const clock = mock.clock(on)
+    world(on, DS_REPO)
+    await $.session.start({ cwd: ROOT, surface: 'terminal', isInteractive: true })
+    const ui = await $.ui.mount({ ...BAND, props: { ...BAND.props, maxRows: 2, scroll: { offset: 0, bodyRows: 1 } } })
+    await clock.advance(SETTLED_MS)
+
+    expect(await ui.find({ type: 'Text', text: '◆ DS-AGENT' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: /AEM Portales$/ })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: ' ● CONECTADO ' })).toBeDefined()
+    expect(await bannerRows(ui)).toHaveLength(2)
+  })
+
+  test('leaves the prompt its rows on the main screen of a 20-row terminal', async ($, on) => {
+    const clock = mock.clock(on)
+    world(on, DS_REPO)
+    await $.session.start({ cwd: ROOT, surface: 'terminal', isInteractive: true })
+    const ui = await $.ui.mount({
+      ...BAND,
+      props: { ...BAND.props, maxRows: 20, scroll: { offset: 0, bodyRows: 19 } },
+      viewport: { columns: 120, rows: 20, isFullscreen: false },
+    })
+    await clock.advance(SETTLED_MS)
+
+    expect(await ui.find({ type: 'Text', text: /██/ })).toBeUndefined()
+    expect(await bannerRows(ui)).toHaveLength(8)
   })
 })

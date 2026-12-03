@@ -51,8 +51,13 @@ const REVEAL_END = Math.ceil(LOGO_WIDTH / 4)
 const SHINE_END = REVEAL_END + Math.ceil((LOGO_WIDTH + 8) / 4)
 const CHECKS_START = REVEAL_END + 3
 const CHECK_GAP = 5
-// Logo, subtitle, a blank row, the checks and the status label: 14 rows, what a 45-row terminal leaves the band.
+// In fullscreen the band gets half the terminal less the prompt's 8 rows. Logo, subtitle, a blank row,
+// the checks and the status label: 14 rows, a 45-row terminal. The list drops the big logo and the
+// blank row: 8 rows, 32. Below that a two-row strip, which a 20-row terminal still fits.
 const BANNER_ROWS = LOGO.length + 2 + PROBES.length + 1
+const LIST_ROWS = 2 + PROBES.length + 1
+// On the main screen maxRows is the whole terminal, but the prompt still takes its rows under the band.
+const PROMPT_ROWS = 8
 
 const IDLE: Banner = { isActive: false, isHidden: false, tick: 0, checks: [] }
 const banner = atom({ plugin: 'ds-agent', key: 'banner' } as const, IDLE)
@@ -173,7 +178,9 @@ export const register: Register = on => {
     if (!b.isActive || b.isHidden || e.props.hasSurvey) return next(e)
 
     const { Box, Text } = $.ui.resolve(e)
-    const isCompact = e.props.bodyColumns < LOGO_WIDTH || e.props.maxRows < BANNER_ROWS
+    const { bodyColumns } = e.props
+    const rows = e.viewport?.isFullscreen === false ? e.props.maxRows - PROMPT_ROWS : e.props.maxRows
+    const layout = bodyColumns >= LOGO_WIDTH && rows >= BANNER_ROWS ? 'logo' : rows >= LIST_ROWS ? 'list' : 'strip'
     const reveal = Math.min(LOGO_WIDTH, b.tick * 4)
     const shine = b.tick > REVEAL_END ? (b.tick - REVEAL_END) * 4 - 4 : -LOGO_WIDTH
     const fails = b.checks.filter(check => check.status === 'fail').length
@@ -189,6 +196,11 @@ export const register: Register = on => {
       return <Text>{parts}</Text>
     }
 
+    const mark = (i: number) => {
+      if (!isShown(b, i)) return <Text color={BLUE_400}>{SPIN.charAt(b.tick % SPIN.length)}</Text>
+      return b.checks[i]?.status === 'ok' ? <Text color="success">✓</Text> : <Text color={RIOJA}>✗</Text>
+    }
+
     const checkRow = (name: string, i: number) => {
       const check = b.checks[i]
       if (!check || b.tick < opensAt(i)) return <Text> </Text>
@@ -196,7 +208,7 @@ export const register: Register = on => {
         return (
           <Text>
             {'  '}
-            <Text color={BLUE_400}>{SPIN.charAt(b.tick % SPIN.length)}</Text>
+            {mark(i)}
             {` ${name}`}
           </Text>
         )
@@ -204,7 +216,7 @@ export const register: Register = on => {
       return (
         <Text>
           {'  '}
-          {check.status === 'ok' ? <Text color="success">✓</Text> : <Text color={RIOJA}>✗</Text>}
+          {mark(i)}
           {` ${name}`}
           <Text dimColor>{` ${'.'.repeat(Math.max(2, 16 - name.length))} ${check.detail}`}</Text>
         </Text>
@@ -212,26 +224,43 @@ export const register: Register = on => {
     }
 
     const label = fails === 0 ? ' ● CONECTADO ' : ` ● CONECTADO · ${fails} ${fails === 1 ? 'aviso' : 'avisos'} `
+    const subtitle = SUBTITLE.slice(0, Math.max(0, (b.tick - REVEAL_END) * 3))
+    const status = isDone ? (
+      <Text bold color={WHITE} backgroundColor={fails === 0 ? BLUE : RIOJA}>
+        {label}
+      </Text>
+    ) : (
+      <Text> </Text>
+    )
+    const title = (
+      <Text bold color={BLUE}>
+        ◆ DS-AGENT
+      </Text>
+    )
+
+    if (layout === 'strip') {
+      const opened = PROBES.flatMap(({ name }, i) =>
+        b.tick < opensAt(i) ? [] : [<Text>{'  '}{mark(i)}{` ${name}`}</Text>],
+      )
+      return (
+        <Box flexDirection="column">
+          <Text wrap="truncate-end">
+            {title}
+            <Text dimColor>{`  ${subtitle}  `}</Text>
+            {status}
+          </Text>
+          <Text wrap="truncate-end">{opened.length > 0 ? opened : ' '}</Text>
+        </Box>
+      )
+    }
 
     return (
       <Box flexDirection="column">
-        {isCompact ? (
-          <Text bold color={BLUE}>
-            ◆ DS-AGENT
-          </Text>
-        ) : (
-          LOGO.map(logoRow)
-        )}
-        <Text dimColor>{SUBTITLE.slice(0, Math.max(0, (b.tick - REVEAL_END) * 3)) || ' '}</Text>
-        <Text> </Text>
+        {layout === 'logo' ? LOGO.map(logoRow) : title}
+        <Text dimColor>{subtitle || ' '}</Text>
+        {layout === 'logo' && <Text> </Text>}
         {PROBES.map(({ name }, i) => checkRow(name, i))}
-        {isDone ? (
-          <Text bold color={WHITE} backgroundColor={fails === 0 ? BLUE : RIOJA}>
-            {label}
-          </Text>
-        ) : (
-          <Text> </Text>
-        )}
+        {status}
       </Box>
     )
   })

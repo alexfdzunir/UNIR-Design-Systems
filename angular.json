@@ -87,6 +87,11 @@
                 "glob": "**/*.{png,jpg,webp,svg}",
                 "input": "src/aem/pages",
                 "output": "aem/pages"
+              },
+              {
+                "glob": "zeroheight-pages.json",
+                "input": "explorer/src/assets",
+                "output": "assets"
               }
             ]
           },

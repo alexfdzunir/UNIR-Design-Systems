@@ -1,7 +1,7 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { usePreset } from '@primeuix/themes';
 import { PrimeOneEstudiantes, PrimeOneFoundations, PrimeOneProdi } from '../../../src/theme/presets';
-import { CATEGORIES, DESIGN_SYSTEMS, type CategoryGroup, type CategoryId, type ComponentEntry, type DesignSystemId, type EventRecord, type ExplorerView, type MeasureData, type RenderedStory, type SchemeId, type ThemeId, type TokenRecord, type ViewportId } from './model';
+import { AEM_PAGE_SECTIONS, AEM_ZEROHEIGHT_PAGE_DOCS, CATEGORIES, DESIGN_SYSTEMS, type AemPageSectionId, type CategoryGroup, type CategoryId, type ComponentEntry, type DesignSystemId, type EventRecord, type ExplorerView, type MeasureData, type RenderedStory, type SchemeId, type ThemeId, type TokenRecord, type ViewportId } from './model';
 import { buildRegistry } from './registry';
 
 const PRESETS = { estudiantes: PrimeOneEstudiantes, prodi: PrimeOneProdi, foundations: PrimeOneFoundations };
@@ -39,6 +39,8 @@ export class ExplorerState {
   /** Design system on show: PrimeOne (Angular) or AEM Portales (HTML/CSS/JS). `?ds=aem`. */
   readonly ds = signal<DesignSystemId>('prime-one');
   readonly designSystem = computed(() => DESIGN_SYSTEMS.find((d) => d.id === this.ds()) ?? DESIGN_SYSTEMS[0]);
+  /** Area of the AEM page documentation selected in the upper navigation. */
+  readonly aemPageSection = signal<AemPageSectionId>('design');
   /** Components of the design system on show. */
   readonly dsEntries = computed(() => this.entries.filter((e) => e.ds === this.ds()));
   /** General home (design system picker) by default; `?ds=` opens a design system, `?s=` a section, `?c=` a component. */
@@ -65,6 +67,8 @@ export class ExplorerState {
   readonly compact = signal(false);
 
   readonly selected = computed(() => this.entries.find((e) => e.id === this.selectedId()) ?? this.entries[0]);
+  /** The selected AEM template has real page documentation imported from Zeroheight. */
+  readonly hasAemPageDocumentation = computed(() => this.view().kind === 'component' && !!AEM_ZEROHEIGHT_PAGE_DOCS[this.selected().id]);
   /** The control panel is for components: page templates have nothing to configure. */
   readonly hasControls = computed(() => this.view().kind === 'component' && this.selected().category !== 'aem-pages');
 
@@ -109,7 +113,7 @@ export class ExplorerState {
     effect(() => {
       const view = this.view();
       const url = new URL(location.href);
-      for (const key of ['ds', 'c', 'p', 's']) url.searchParams.delete(key);
+      for (const key of ['ds', 'c', 'p', 's', 'aem-section']) url.searchParams.delete(key);
       if (view.kind !== 'portal') url.searchParams.set('ds', this.ds());
       if (view.kind === 'foundations') url.searchParams.set('s', 'foundations');
       if (view.kind === 'section') url.searchParams.set('s', view.id);
@@ -117,6 +121,7 @@ export class ExplorerState {
         url.searchParams.set('c', this.selectedId());
         if (this.presetId() !== 'Default') url.searchParams.set('p', this.presetId());
       }
+      if (this.ds() === 'aem' && this.aemPageSection() !== 'design') url.searchParams.set('aem-section', this.aemPageSection());
       if (pageKey(url) === pageKey(new URL(location.href))) history.replaceState(null, '', url);
       else history.pushState(null, '', url);
     });
@@ -142,6 +147,11 @@ export class ExplorerState {
     this.ds.set(id);
     this.query.set('');
     this.goHome();
+  }
+
+  /** Selects a documentation area without leaving the current AEM page or component. */
+  setAemPageSection(section: AemPageSectionId): void {
+    this.aemPageSection.set(section);
   }
 
   /** General home: the design systems to choose from. */
@@ -238,6 +248,8 @@ export class ExplorerState {
   private readUrl(): void {
     const params = new URLSearchParams(location.search);
     this.ds.set(DESIGN_SYSTEMS.find((d) => d.id === params.get('ds'))?.id ?? 'prime-one');
+    const aemSection = AEM_PAGE_SECTIONS.find((section) => section.id === params.get('aem-section'));
+    this.aemPageSection.set(aemSection?.id ?? 'design');
     const id = params.get('c');
     const section = CATEGORIES.find((c) => c.id === params.get('s'));
     const entry = id ? this.entries.find((e) => e.id === id) : undefined;
@@ -260,7 +272,7 @@ export class ExplorerState {
 
 /** The page a URL points to, ignoring the preset. */
 function pageKey(url: URL): string {
-  return `${url.searchParams.get('ds') ?? ''}|${url.searchParams.get('c') ?? ''}|${url.searchParams.get('s') ?? ''}`;
+  return `${url.searchParams.get('ds') ?? ''}|${url.searchParams.get('c') ?? ''}|${url.searchParams.get('s') ?? ''}|${url.searchParams.get('aem-section') ?? ''}`;
 }
 
 function normalize(text: string): string {

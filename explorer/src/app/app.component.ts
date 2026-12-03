@@ -4,6 +4,7 @@ import { ControlsPanelComponent } from './controls/controls-panel.component';
 import { ExplorerState } from './explorer-state';
 import { NavbarComponent } from './navbar/navbar.component';
 import { AemFoundationsComponent } from './pages/aem-foundations.component';
+import { AemPageDocsComponent } from './pages/aem-page-docs.component';
 import { FoundationsComponent } from './pages/foundations.component';
 import { HomeComponent } from './pages/home.component';
 import { PortalComponent } from './pages/portal.component';
@@ -17,7 +18,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
  */
 @Component({
   selector: 'po-root',
-  imports: [NavbarComponent, SidebarComponent, CanvasComponent, ControlsPanelComponent, HomeComponent, PortalComponent, FoundationsComponent, AemFoundationsComponent, SectionComponent],
+  imports: [NavbarComponent, SidebarComponent, CanvasComponent, ControlsPanelComponent, HomeComponent, PortalComponent, FoundationsComponent, AemFoundationsComponent, AemPageDocsComponent, SectionComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'po-shell',
@@ -50,7 +51,11 @@ import { SidebarComponent } from './sidebar/sidebar.component';
         <po-section class="po-shell__stage" />
       }
       @default {
-        <po-canvas class="po-shell__stage" />
+        @if (state.hasAemPageDocumentation() && state.aemPageSection() !== 'design') {
+          <po-aem-page-docs class="po-shell__stage" />
+        } @else {
+          <po-canvas class="po-shell__stage" />
+        }
       }
     }
     @if (state.compact() && (state.catalogOpen() || panelShown())) {

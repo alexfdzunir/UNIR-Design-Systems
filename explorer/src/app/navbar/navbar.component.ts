@@ -247,6 +247,7 @@ import { UnirLogoComponent } from './unir-logo.component';
       .po-navbar__brand .po-navbar__divider {
         display: none;
       }
+
     }
 
     /* Mobile (same breakpoint as MOBILE_QUERY in explorer-state.ts): the theme becomes a dropdown,
@@ -263,12 +264,14 @@ import { UnirLogoComponent } from './unir-logo.component';
       }
 
       .po-navbar__start {
-        flex: none;
+        flex: 1 1 auto;
+        overflow: hidden;
       }
 
       .po-navbar__end {
         flex: 0 1 auto;
       }
+
 
       .po-navbar__brand {
         padding: 4px;

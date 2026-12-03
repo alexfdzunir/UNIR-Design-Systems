@@ -1,11 +1,19 @@
 import type { ArgType, Meta, StoryObj } from '../shims/storybook-angular';
 import { groupControls, repeatsAppearance } from './controls/control-groups';
-import { CATEGORIES, type ComponentEntry, type ControlDef, type ControlKind, type EventDef, type PresetDef } from './model';
+import { AEM_ZEROHEIGHT_PAGE_DOCS, CATEGORIES, type ComponentEntry, type ControlDef, type ControlKind, type EventDef, type PresetDef } from './model';
 import { STORY_MODULES } from './stories-index';
 
 const KINDS: ControlKind[] = ['boolean', 'text', 'number', 'select', 'inline-radio', 'color'];
 const CATEGORY_ORDER = CATEGORIES.map((c) => c.id);
 const AEM_PREFIX = 'AEM';
+
+/** Published page specifications without a matching visual template in this repository yet. */
+const ZEROHEIGHT_ONLY_PAGES: Record<string, string> = {
+  'aem-pages-area-tipo': 'Área + Tipo',
+  'aem-pages-ficha-multipagina-co-pe': 'Ficha Multipágina CO/PE',
+  'aem-pages-ficha-legacy-ii': 'Ficha Legacy II',
+  'aem-pages-ficha-legacy-i': 'Ficha Legacy I',
+};
 
 function slug(text: string): string {
   return text
@@ -112,7 +120,23 @@ function toEntry(mod: Record<string, unknown>, figmaUrl: string | undefined, cod
 
 /** All components of the DS, in catalogue order. */
 export function buildRegistry(): ComponentEntry[] {
-  return STORY_MODULES.map(({ module, figmaUrl, imports, sources }) => toEntry(module as Record<string, unknown>, figmaUrl, imports, sources)).sort(
+  const documentedOnly = Object.entries(ZEROHEIGHT_ONLY_PAGES).map(([id, title]): ComponentEntry => ({
+    id,
+    ds: 'aem',
+    title,
+    category: 'aem-pages',
+    description: `Documentación publicada de ${AEM_ZEROHEIGHT_PAGE_DOCS[id]}.`,
+    codeImports: [],
+    layout: 'padded',
+    controls: [],
+    events: [],
+    presets: [{ id: 'Default', name: 'Por defecto', args: {} }],
+    baseArgs: {},
+    imports: [],
+    providers: [],
+    render: () => ({ template: '', props: {}, imports: [], providers: [] }),
+  }));
+  return [...STORY_MODULES.map(({ module, figmaUrl, imports, sources }) => toEntry(module as Record<string, unknown>, figmaUrl, imports, sources)), ...documentedOnly].sort(
     (a, b) =>
       CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) ||
       (a.order ?? Infinity) - (b.order ?? Infinity) ||

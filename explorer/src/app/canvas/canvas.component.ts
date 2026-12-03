@@ -4,11 +4,13 @@ import { Button } from 'primeng/button';
 import { SelectButton } from 'primeng/selectbutton';
 import { Tooltip } from 'primeng/tooltip';
 import { ExplorerState } from '../explorer-state';
-import { CATEGORIES, PAGE_BREAKPOINTS, VIEWPORTS } from '../model';
+import { AEM_PAGE_SECTIONS, AEM_ZEROHEIGHT_PAGE_DOCS, CATEGORIES, PAGE_BREAKPOINTS, VIEWPORTS, type AemPageSectionId } from '../model';
 import { CodePanelComponent } from '../code/code-panel.component';
 import { StoryFrameComponent } from './story-frame.component';
 
 const CODE_PANEL_KEY = 'po-explorer.code';
+type DesignViewId = 'development' | 'prisma';
+type DocsAsset = { pages: Record<string, { tabs: { label: string; html: string }[] }> };
 
 /** Stage of the selected component: header with tools, live render at the chosen width and copyable code. */
 @Component({
@@ -65,6 +67,18 @@ const CODE_PANEL_KEY = 'po-explorer.code';
               <span class="po-canvas__breakpoint" [pTooltip]="item.label" tooltipPosition="bottom"><i [class]="item.icon"></i>{{ item.width }}</span>
             </ng-template>
           </p-selectbutton>
+          @if (prismaImages().length) {
+            <p-selectbutton
+              [options]="designViews"
+              optionLabel="label"
+              optionValue="id"
+              size="small"
+              [allowEmpty]="false"
+              ariaLabel="Referencia visual"
+              [ngModel]="designView()"
+              (ngModelChange)="designView.set($event)"
+            />
+          }
         } @else {
         <p-selectbutton
           [options]="viewports"
@@ -106,6 +120,19 @@ const CODE_PANEL_KEY = 'po-explorer.code';
       </div>
     </header>
 
+    @if (isDocumentedPage()) {
+      <nav class="po-canvas__doc-tabs" aria-label="Secciones de documentación">
+        @for (section of pageSections; track section.id) {
+          <button
+            type="button"
+            [class.po-canvas__doc-tab--active]="state.aemPageSection() === section.id"
+            [attr.aria-current]="state.aemPageSection() === section.id ? 'page' : null"
+            (click)="selectPageSection(section.id)"
+          >{{ section.label }}</button>
+        }
+      </nav>
+    }
+
     @if (description().length) {
       <p class="po-canvas__description po-muted">
         @for (part of description(); track $index) {
@@ -119,7 +146,14 @@ const CODE_PANEL_KEY = 'po-explorer.code';
     }
 
     <section class="po-canvas__stage po-scroll" #stage>
-      <div class="po-canvas__sizer" [class.po-canvas__sizer--page]="isPage()" [style.width.px]="pageSize()?.width" [style.height.px]="pageSize()?.height">
+      @if (designView() === 'prisma' && prismaImages().length) {
+        <div class="po-canvas__prisma" aria-label="Capturas de Prisma">
+          @for (image of prismaImages(); track image) {
+            <img [src]="image" alt="Referencia del diseño anterior en Prisma" />
+          }
+        </div>
+      }
+      <div class="po-canvas__sizer" [class.po-canvas__sizer--hidden]="designView() === 'prisma' && prismaImages().length" [class.po-canvas__sizer--page]="isPage()" [style.width.px]="pageSize()?.width" [style.height.px]="pageSize()?.height">
         <div class="po-canvas__frame" [style.width]="frameWidth()" [style.transform]="pageSize() ? 'scale(' + scale() + ')' : null" [style.--po-page-scale]="scale()" #frame>
           <span class="po-canvas__width">{{ measuredWidth() }} px{{ isPage() && scale() < 1 ? ' · ' + scalePercent() + ' %' : '' }}</span>
           <po-story-frame [minHeight]="frameMinHeight()" [fixed]="isPage()" />
@@ -209,6 +243,36 @@ const CODE_PANEL_KEY = 'po-explorer.code';
       background: var(--po-surface-2);
     }
 
+    .po-canvas__doc-tabs {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--p-content-border-color);
+      scrollbar-width: none;
+    }
+
+    .po-canvas__doc-tabs::-webkit-scrollbar { display: none; }
+
+    .po-canvas__doc-tabs button {
+      position: relative;
+      flex: none;
+      padding: 13px 16px;
+      border: 0;
+      background: none;
+      color: var(--p-text-muted-color);
+      font: inherit;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .po-canvas__doc-tabs button:hover { color: var(--p-text-color); background: var(--p-content-hover-background); }
+    .po-canvas__doc-tabs button::after { position: absolute; right: 16px; bottom: 0; left: 16px; height: 3px; background: var(--p-primary-color); content: ''; opacity: 0; }
+    .po-canvas__doc-tabs .po-canvas__doc-tab--active { color: var(--p-text-color); font-weight: 700; }
+    .po-canvas__doc-tabs .po-canvas__doc-tab--active::after { opacity: 1; }
+
     .po-canvas__description code {
       font-family: var(--po-font-mono);
       font-size: 0.8125rem;
@@ -244,6 +308,25 @@ const CODE_PANEL_KEY = 'po-explorer.code';
     /* Pages: the frame keeps the real breakpoint width and is scaled down to fit; the sizer takes the scaled box */
     .po-canvas__sizer--page {
       margin: 0 auto;
+    }
+
+    .po-canvas__sizer--hidden { display: none; }
+
+    .po-canvas__prisma {
+      display: grid;
+      gap: 24px;
+      width: min(100%, 1440px);
+      margin: 0 auto;
+    }
+
+    .po-canvas__prisma img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--p-content-border-color);
+      border-radius: var(--po-radius);
+      background: var(--p-content-background);
+      box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px -12px rgb(0 0 0 / .12);
     }
 
     .po-canvas__sizer--page .po-canvas__frame {
@@ -326,11 +409,18 @@ export class CanvasComponent {
   protected readonly state = inject(ExplorerState);
   protected readonly viewports = VIEWPORTS;
   protected readonly breakpoints = PAGE_BREAKPOINTS;
+  protected readonly pageSections = AEM_PAGE_SECTIONS;
+  protected readonly designViews: { id: DesignViewId; label: string }[] = [
+    { id: 'development', label: 'AEM' },
+    { id: 'prisma', label: 'Prisma' },
+  ];
   /** Page templates: chosen breakpoint (real width of the iframe). */
   protected readonly pageWidth = signal(1280);
   protected readonly isPage = computed(() => this.state.selected().category === 'aem-pages');
+  protected readonly isDocumentedPage = computed(() => this.isPage() && this.state.hasAemPageDocumentation());
 
   protected readonly showCode = signal(readCodePanel());
+  protected readonly designView = signal<DesignViewId>('development');
   protected readonly fullscreen = signal(false);
   protected readonly measuredWidth = signal(0);
 
@@ -346,6 +436,13 @@ export class CanvasComponent {
   );
   protected readonly frameMinHeight = computed(() => this.isPage() ? Math.max(240, Math.floor(this.stageHeight() / this.scale())) : Math.max(parseInt(this.state.selected().height ?? '240', 10) || 240, this.stageHeight()));
   protected readonly categoryLabel = computed(() => CATEGORIES.find((c) => c.id === this.state.selected().category)?.label ?? '');
+  private readonly docsAsset = signal<DocsAsset | null>(null);
+  protected readonly prismaImages = computed(() => {
+    const key = AEM_ZEROHEIGHT_PAGE_DOCS[this.state.selected().id];
+    const html = key ? this.docsAsset()?.pages[key]?.tabs.find((tab) => tab.label.trim() === 'Diseño')?.html : undefined;
+    const prismaStart = html?.indexOf('>Prisma<') ?? -1;
+    return prismaStart < 0 ? [] : [...html!.slice(prismaStart).matchAll(/<img src="([^"]+)"/g)].map((match) => match[1]);
+  });
   protected readonly frameWidth = computed(() => {
     if (this.isPage()) return `${this.pageWidth()}px`;
     const width = VIEWPORTS.find((v) => v.id === this.state.viewport())?.width;
@@ -368,7 +465,12 @@ export class CanvasComponent {
     effect(() => {
       this.state.selectedId();
       this.stage().nativeElement.scrollTop = 0;
+      this.designView.set('development');
     });
+    void fetch('assets/zeroheight-pages.json')
+      .then((response) => response.ok ? response.json() as Promise<DocsAsset> : Promise.reject())
+      .then((asset) => this.docsAsset.set(asset))
+      .catch(() => this.docsAsset.set(null));
     const onFullscreen = () => this.fullscreen.set(document.fullscreenElement === this.stage().nativeElement);
     document.addEventListener('fullscreenchange', onFullscreen);
     destroyRef.onDestroy(() => document.removeEventListener('fullscreenchange', onFullscreen));
@@ -409,6 +511,10 @@ export class CanvasComponent {
     } catch {
       // Storage may be unavailable; the panel state is only a convenience.
     }
+  }
+
+  protected selectPageSection(section: AemPageSectionId): void {
+    this.state.setAemPageSection(section);
   }
 }
 

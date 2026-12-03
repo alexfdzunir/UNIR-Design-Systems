@@ -89,6 +89,53 @@ export type CategoryId =
 
 export type DesignSystemId = 'prime-one' | 'aem';
 
+/** Documentation areas shown above the AEM catalogue, mirroring the page workflow. */
+export const AEM_PAGE_SECTIONS = [
+  { id: 'design', label: 'Diseño' },
+  { id: 'structure', label: 'Estructura' },
+  { id: 'seo', label: 'SEO' },
+  { id: 'analytics', label: 'Analítica' },
+  { id: 'cro', label: 'CRO' },
+] as const;
+
+export type AemPageSectionId = (typeof AEM_PAGE_SECTIONS)[number]['id'];
+
+/** Published Zeroheight page documentation, keyed by its equivalent Explorer story id. */
+export const AEM_ZEROHEIGHT_PAGE_DOCS: Record<string, string> = {
+  'aem-pages-home': 'Home',
+  'aem-pages-facultad': 'Facultad',
+  'aem-pages-revista': 'Revista portada',
+  'aem-pages-distributiva': 'Tipos',
+  'aem-pages-area-estudio': 'Área',
+  'aem-pages-revista-categoria': 'Revista categoría',
+  'aem-pages-noticia': 'Revista artículo',
+  'aem-pages-evento-detalle': 'Evento',
+  'aem-pages-eventos': 'Evento',
+  'aem-pages-area-tipo': 'Área + tipo',
+  'aem-pages-opinion': 'Opiniones',
+  'aem-pages-profesores': 'Profesores',
+  'aem-pages-becas': 'Homepage Becas',
+  'aem-pages-beca-detalle': 'Beca',
+  'aem-pages-profesor-detalle': 'Ficha profesor',
+  'aem-pages-faqs': 'FAQs',
+  'aem-pages-ficha-mba': 'Ficha unipágina',
+  'aem-pages-ficha-grado-educacion': 'Ficha multipágina ES',
+  'aem-pages-ficha-multipagina-co-pe': 'Ficha multipágina CO/PE',
+  'aem-pages-ficha-legacy-ii': 'Ficha legacy II',
+  'aem-pages-ficha-legacy-i': 'Ficha legacy I',
+  'aem-pages-landing-eventos': 'Homepage evento',
+  'aem-pages-actualidad': 'Actualidad',
+  'aem-pages-actualidad-categoria': 'Actualidad',
+  'aem-pages-opiniones-fichas': 'Opiniones ficha',
+  'aem-pages-landing-distributiva': 'Área + tipo',
+  'aem-pages-landing-producto': 'Ficha unipágina',
+  'aem-pages-landing-comparativa': 'Ficha unipágina',
+  'aem-pages-landing-derivativa': 'Ficha unipágina',
+  'aem-pages-landing-formularios': 'Ficha unipágina',
+  'aem-pages-landing-cookies': 'Home',
+  'aem-pages-error-404': 'Home',
+};
+
 export interface DesignSystemDef {
   id: DesignSystemId;
   /** Short name for the switcher. */

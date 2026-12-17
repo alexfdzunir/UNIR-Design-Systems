@@ -2,21 +2,30 @@
 """Plan and check landing assets for the UNIR AEM DAM.
 
   plan  <matrix.xlsx|.csv>   -> Markdown plan (route + filename per row) and Jira note draft
-  check <folder> [--type T]  -> validate local files (name, format, size, weight)
+  check <folder> [--type T]  -> validate files exported from Figma (name, format, size, weight < 450 KB)
+  optimize <files...> [--batch B] -> best-quality copy under 450 KB in ~/Downloads/B
 
 Stdlib only. Rules live in ../reference.md; keep both in sync.
 """
-import argparse, csv, re, subprocess, sys, unicodedata, zipfile
+import argparse, csv, re, shutil, subprocess, sys, tempfile, unicodedata, zipfile
 import xml.etree.ElementTree as ET
 from collections import OrderedDict
 from pathlib import Path
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
-AREA_CODES = {"gen": "A00-Multiarea", "beca": "A00-Multiarea", "becas": "A00-Multiarea",
-              "jur": "A02-Derecho", "hum": "A07-Humanidades", "salud": "A12-Ciencias de la Salud"}
+# 4th token of the landing slug: [country]-[esp|gen]-[degree]-[AREA]-[name]
+AREA_CODES = {"gene": "A00-Multiarea", "gen": "A00-Multiarea", "ed": "A01-Educacion", "edu": "A01-Educacion",
+              "jur": "A02-Derecho", "hum": "A07-Humanidades", "ing": "A10-Ingeniería y Tecnología",
+              "sal": "A12-Ciencias de la Salud"}
+# URL codes without a 1:1 DAM area: left as a gap with candidates
+AREA_CANDIDATES = {"em": "A05-Empresa / A08-MBA / A09-Marketing y Comunicación",
+                   "emp": "A05-Empresa / A08-MBA / A09-Marketing y Comunicación",
+                   "art": "A06-Artes / A11-Diseño", "com": "A09-Marketing y Comunicación",
+                   "soc": "A13-Ciencias Sociales / A03-Ciencias Politicas y Relaciones Int."}
 
 MARKETS = {"eeuu": "USA", "usa": "USA", "espana": "España", "españa": "España"}
+KNOWN_MARKETS = {"Argentina", "Chile", "Colombia", "Costa Rica", "Ecuador", "España", "USA"}  # folders seen in the DAM
 
 # (keyword, root, folder, folder in Spain, needs area)
 TYPES = [
@@ -36,11 +45,13 @@ TYPES = [
     ("cierre", "estudiar", "M35-Secciones(Cierre)", "Secciones", True),
 ]
 
-SPECS = {  # min size, formats, kb limit, name pattern
-    "hero": ((2560, 1440), {"jpg", "jpeg"}, 500, r"^[a-z0-9-]+-unir-portada$"),
-    "testimonio": ((648, 648), {"jpg", "jpeg"}, 500, r"^testimonio-[a-z0-9-]+$"),
-    "logo": (None, {"png", "jpg"}, None, r"^logo-[a-z0-9-]+-(h|v)-(color|byn|negativo)$"),
-    "docente": (None, {"jpg", "jpeg", "png"}, None, r"^[a-z0-9]+(-[a-z0-9]+)+$"),
+MAX_KB = 450  # every export from Figma stays under this before upload
+
+SPECS = {  # min size, formats, name pattern
+    "hero": ((2560, 1440), {"jpg", "jpeg"}, r"^[a-z0-9-]+-unir-portada$"),
+    "testimonio": ((648, 648), {"jpg", "jpeg"}, r"^testimonio-[a-z0-9-]+$"),
+    "logo": (None, {"svg", "png"}, r"^logo-[a-z0-9-]+-(h|v)-(color|byn|negativo)$"),
+    "docente": (None, {"jpg", "jpeg", "png"}, r"^[a-z0-9]+(-[a-z0-9]+)+$"),
 }
 
 
@@ -114,15 +125,21 @@ def col(header, *prefixes):
 
 def market_name(raw):
     key = slug(raw).replace("-", "")
-    return MARKETS.get(key, MARKETS.get(raw.lower(), raw.title()))
+    name = MARKETS.get(key, MARKETS.get(raw.lower(), raw.title()))
+    return name if name in KNOWN_MARKETS else f"[MERCADO? '{raw}': carpeta del DAM sin confirmar]"
 
 
 def area_from_url(url, titulacion):
     if "beca" in slug(titulacion):
         return "A00-Multiarea"
-    m = re.search(r"/[a-z-]+/[a-z]{2}-([a-z]+)-", url)
-    code = m.group(1) if m else ""
-    return AREA_CODES.get(code, f"[ÁREA? código '{code or 'n/d'}']")
+    m = re.search(r"/[a-z-]+/[a-z]{2,3}-[a-z]+-([a-z]+)-([a-z]+)-", url)
+    if m and m.group(1) == "bec":
+        return "A00-Multiarea"
+    code = m.group(2) if m else ""
+    if code in AREA_CODES:
+        return AREA_CODES[code]
+    hint = f": {AREA_CANDIDATES[code]}" if code in AREA_CANDIDATES else ""
+    return f"[ÁREA? código '{code or 'n/d'}'{hint}]"
 
 
 def route(tipo, market, area, titulacion):
@@ -149,7 +166,7 @@ def route(tipo, market, area, titulacion):
 def filename(kind, titulacion, asset):
     base = slug(Path(asset.split("?")[0].rstrip("/")).stem) if asset else ""  # bare name or URL basename
     if kind == "logo":
-        return f"logo-{re.sub(r'^logo-', '', base) or '<entidad>'}-<h|v>-<color|byn>.png"
+        return f"logo-{re.sub(r'^logo-', '', base) or '<entidad>'}-<h|v>-<color|byn|negativo>.svg"
     if kind in ("hero", "portada"):
         return f"{slug(titulacion)[:50]}-unir-portada.jpg"
     if kind == "testimon":
@@ -211,6 +228,11 @@ def image_size(path):
     return (int(w.group(1)), int(h.group(1))) if w and h else None
 
 
+def has_alpha(path):
+    out = subprocess.run(["sips", "-g", "hasAlpha", str(path)], capture_output=True, text=True).stdout
+    return "hasAlpha: yes" in out
+
+
 def guess_type(stem):
     if stem.startswith("logo-"):
         return "logo"
@@ -222,7 +244,11 @@ def guess_type(stem):
 
 
 def cmd_check(args):
-    files = [p for p in sorted(Path(args.folder).iterdir()) if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
+    files = [p for p in sorted(Path(args.folder).iterdir()) if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg")]
+    sys.exit(1 if check_files(files, args.type) else 0)
+
+
+def check_files(files, kind_override=None):
     bad = 0
     for p in files:
         issues, warns, stem, ext = [], [], p.stem, p.suffix.lower().lstrip(".")
@@ -230,27 +256,90 @@ def cmd_check(args):
             issues.append(f"nombre no normalizado (propuesta: {slug(stem)}.{ext})")
         elif stem != slug(stem):
             warns.append("lleva tildes o ñ: el DAM las admite, pero sin ellas se busca mejor")
-        kind = args.type or guess_type(slug(stem))
+        kind = kind_override or guess_type(slug(stem))
         size = image_size(p)
         kb = p.stat().st_size / 1024
         if kind in SPECS:
-            minsize, fmts, kblim, pattern = SPECS[kind]
+            minsize, fmts, pattern = SPECS[kind]
             if not re.match(pattern, slug(stem)):
                 issues.append(f"no sigue la nomenclatura de {kind}")
             if ext not in fmts:
                 issues.append(f"formato {ext}, se espera {'/'.join(sorted(fmts))}")
+            if kind == "logo" and ext == "png" and not has_alpha(p):
+                issues.append("PNG sin canal alfa: el logo necesita fondo transparente")
+            if kind == "hero":
+                warns.append("revisa con el Vector del frame que la cabeza quede entera y centrada arriba a la derecha")
             if minsize and size and (size[0] < minsize[0] or size[1] < minsize[1]):
                 issues.append(f"{size[0]}x{size[1]} por debajo del mínimo {minsize[0]}x{minsize[1]}")
-            if kblim and kb > kblim:
-                warns.append(f"{kb:.0f} KB, optimizar (>{kblim} KB)")
         else:
             issues.append("tipo desconocido: pasa --type")
+        if kb > MAX_KB:
+            issues.append(f"{kb:.0f} KB, reexporta u optimiza por debajo de {MAX_KB} KB")
         bad += bool(issues)
         dims = f"{size[0]}x{size[1]}" if size else "?"
         print(f"{'OK ' if not issues else 'ERR'} {p.name} [{kind or '?'}, {dims}, {kb:.0f} KB]" +
               "".join(f"\n    - {i}" for i in issues) + "".join(f"\n    ~ aviso: {w}" for w in warns))
     print(f"\n{len(files) - bad}/{len(files)} archivos listos.")
-    sys.exit(1 if bad else 0)
+    return bad
+
+
+def sips_jpeg(src, dst, quality):
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", str(quality), str(src), "--out", str(dst)],
+                   capture_output=True, check=True)
+    return dst.stat().st_size / 1024
+
+
+def best_jpeg(src, dst, max_kb):
+    """Highest JPEG quality (1-100) that stays under max_kb, at full resolution; None if none fits."""
+    lo, hi, best = 1, 100, None
+    while lo <= hi:
+        q = (lo + hi) // 2
+        if sips_jpeg(src, dst, q) <= max_kb:
+            best, lo = q, q + 1
+        else:
+            hi = q - 1
+    if best:
+        sips_jpeg(src, dst, best)
+    return best
+
+
+def fit_png(src, dst, max_kb):
+    """PNG keeps every pixel (lossless); it only shrinks when it is still over max_kb."""
+    subprocess.run(["sips", "-s", "format", "png", str(src), "--out", str(dst)], capture_output=True, check=True)
+    side = max(image_size(dst) or (0, 0))
+    while dst.stat().st_size / 1024 > max_kb and side > 200:
+        side = int(side * 0.9)
+        subprocess.run(["sips", "-s", "format", "png", "-Z", str(side), str(src), "--out", str(dst)],
+                       capture_output=True, check=True)
+    return side
+
+
+def cmd_optimize(args):
+    out = Path(args.out).expanduser() if args.out else Path.home() / "Downloads" / (args.batch or "dam-assets")
+    out.mkdir(parents=True, exist_ok=True)
+    done = []
+    for src in map(Path, args.files):
+        stem, ext = src.stem, src.suffix.lower()
+        kind = args.type or guess_type(slug(stem))
+        if kind == "logo" and ext == ".svg":
+            dst = out / src.name
+            shutil.copyfile(src, dst)
+            note = "SVG copiado tal cual"
+        elif kind == "logo":
+            dst = out / f"{stem}.png"
+            note = f"PNG sin pérdida, lado mayor {fit_png(src, dst, args.max_kb)} px"
+        else:
+            dst = out / f"{stem}.jpg"
+            with tempfile.TemporaryDirectory() as tmp:
+                q = best_jpeg(src, Path(tmp) / dst.name, args.max_kb)
+                if q is None:
+                    sys.exit(f"{src.name}: ni con calidad 1 baja de {args.max_kb} KB; revisa el export.")
+                shutil.copyfile(Path(tmp) / dst.name, dst)
+            note = f"JPG calidad {q} (la más alta que cabe en {args.max_kb} KB)"
+        print(f"{dst}  [{note}, {dst.stat().st_size / 1024:.0f} KB]")
+        done.append(dst)
+    print()
+    sys.exit(1 if check_files(done, args.type) else 0)
 
 
 def main():
@@ -260,6 +349,11 @@ def main():
     p.set_defaults(fn=cmd_plan)
     c = sub.add_parser("check"); c.add_argument("folder"); c.add_argument("--type", choices=sorted(SPECS))
     c.set_defaults(fn=cmd_check)
+    o = sub.add_parser("optimize"); o.add_argument("files", nargs="+")
+    o.add_argument("--batch", help="carpeta de la tanda en ~/Downloads (slug de la landing)")
+    o.add_argument("--out", help="carpeta de salida distinta de ~/Downloads/<batch>")
+    o.add_argument("--max-kb", type=int, default=MAX_KB); o.add_argument("--type", choices=sorted(SPECS))
+    o.set_defaults(fn=cmd_optimize)
     a = ap.parse_args(); a.fn(a)
 
 

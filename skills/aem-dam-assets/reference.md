@@ -15,13 +15,13 @@ UNIR Transversal es la última carpeta del árbol raíz. En transversales no hay
 
 ## Mercados vistos
 
-Argentina, Chile, Colombia, Costa Rica, Ecuador, España, USA. Código en URL de landing y DAM: `ar`, `cl`, `ec`, `es`, `costa-rica`... (EEUU en Excel = carpeta USA).
+Argentina, Chile, Colombia, Costa Rica, Ecuador, España, USA. Código en URL de landing y DAM: `ar`, `cl`, `ec`, `es`, `costa-rica`... (EEUU en Excel = carpeta USA). Otros códigos de URL: `mx`, `co`, `pe`, `us`, `nic`, `gua`, `cr`, `do` y `rl` (resto de Latam: el slug lleva el país, `gl` multipaís, `hn`, `pa`, `cr`, `do`, `sv`, `bo`). Carpeta del DAM de `rl`: por confirmar.
 
 ## Áreas
 
 A00-Multiarea (Todas las áreas), A01-Educacion, A02-Derecho, A03-Ciencias Politicas y Relaciones Int., A04-Ciencias de la Seguridad, A05-Empresa, A06-Artes, A07-Humanidades, A08-MBA, A09-Marketing y Comunicación, A10-Ingeniería y Tecnología, A11-Diseño, A12-Ciencias de la Salud, A13-Ciencias Sociales.
 
-Área desde la URL de la landing (`estudiar.unir.net/cl/cl-gen-...`): `gen` y toda landing de becas → A00; `jur` → A02; `hum` → A07; `salud` → A12. Otros códigos: confirmar con la facultad de la fila o preguntar.
+Área desde la URL de la landing. Slug: `[país]-[esp|gen]-[titulación]-[área]-[nombre]` (`rl/gl-gen-ma-gene-colectivos-grupo-ficohsa`: multipaís, genérica, maestría, multiárea). El área es el 4.º token. De la formación: `gene` y toda landing de becas (`bec`) → A00; `jur` → A02; `hum` → A07; salud (`sal`) → A12. Deducidos del sitemap, sin confirmar en el DAM: `ed` → A01; `ing` → A10. Sin carpeta segura: `em` (A05, A08 o A09), `art` (A06 o A11), `com` (A09), `soc` (A13 o A03), `incp`, `mus`, `ia`: confirmar con la facultad de la fila o preguntar.
 
 ## Excepciones España
 
@@ -33,11 +33,13 @@ A00-Multiarea (Todas las áreas), A01-Educacion, A02-Derecho, A03-Ciencias Polit
 
 | Componente | Tamaño | Formato | Nomenclatura |
 | --- | --- | --- | --- |
-| Hero M07 | recomendado 2880×1620, mínimo 2560×1440, smart crop; sujeto arriba a la derecha | JPG; ficha: «peso >500k, optimizar para web para bajar» | `titulacion-nombre-unir-portada.jpg` (`maestrias-florida-unir-portada.jpg`) |
+| Hero M07 | recomendado 2880×1620, mínimo 2560×1440, smart crop; cabeza entera (o sujeto) centrada en la zona que deja libre el `Vector` oculto del frame: x ≥ 1440, y ≤ 777 en 2880×1620 (centro x 2160, y 388); si la foto no llega, se amplía con «Expand image» de Figma | JPG, máximo 450 KB (la ficha de Figma dice «peso >500k, optimizar para web para bajar») | `titulacion-nombre-unir-portada.jpg` (`maestrias-florida-unir-portada.jpg`) |
 | Testimonio M14 | ideal 1600×1600, recomendado 1200×1200, mínimo 648×648 | JPG; mismo requisito de peso | `testimonio-apellido1-apellido2.jpg` |
 | Docente M23D | según ficha | JPG/PNG | `nombre-apellidos.png` (`aaron-fernandez-del-olmo.png`) |
-| Logo M28 | 152×72 en el DAM | PNG (o JPG) | `logo-[entidad]-[h|v]-[color|byn|negativo].png` |
+| Logo M28 | 152×72 en el DAM | SVG; si no existe, PNG con fondo transparente | `logo-[entidad]-[h|v]-[color|byn|negativo].svg` (o `.png`) |
 | Texto & Media M18 | según ficha | JPG | descriptivo (`intro-grado-historia-arte.jpg`) |
+
+Todas las imágenes salen de Figma y se exportan a la máxima calidad que cabe por debajo de 450 KB (`optimize` del script) antes de subirlas al DAM.
 
 Nombres: minúsculas y guiones, sin espacios. Recomendado sin tildes ni ñ (el DAM las admite: `logo-camara-oficial-española-...`), así se busca mejor.
 

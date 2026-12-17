@@ -267,6 +267,8 @@ def check_files(files, kind_override=None):
                 issues.append(f"formato {ext}, se espera {'/'.join(sorted(fmts))}")
             if kind == "logo" and ext == "png" and not has_alpha(p):
                 issues.append("PNG sin canal alfa: el logo necesita fondo transparente")
+            if kind == "logo" and ext == "png" and size and size != (152, 72):
+                warns.append(f"{size[0]}x{size[1]}: los logos M28 se exportan del frame de 152x72")
             if kind == "hero":
                 warns.append("revisa con el Vector del frame que la cabeza quede entera y centrada arriba a la derecha")
             if minsize and size and (size[0] < minsize[0] or size[1] < minsize[1]):

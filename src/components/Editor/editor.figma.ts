@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=276-10374
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/editor/editor.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Editor/index.ts
 // component=Editor
 import figma from 'figma'
 import { FORMS } from '../../figma/templates/field'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6653-17198
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/treeselect/treeselect.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/TreeSelect/index.ts
 // component=TreeSelect
 import figma from 'figma'
 import { attr, flag, is, part } from '../../figma/helpers'

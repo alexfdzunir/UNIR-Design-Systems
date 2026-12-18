@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=373-13337
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/tag/tag.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Tag/index.ts
 // component=Tag
 import figma from 'figma'
 import { attr, swapIcon } from '../../figma/helpers'

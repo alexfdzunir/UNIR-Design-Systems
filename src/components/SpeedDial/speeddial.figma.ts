@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=12255-13183
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/speeddial/speeddial.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/SpeedDial/index.ts
 // component=SpeedDial
 import figma from 'figma'
 import { attr, bind, is } from '../../figma/helpers'

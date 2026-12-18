@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=505-29350
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/fileupload/fileupload.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/FileUpload/index.ts
 // component=FileUpload
 import figma from 'figma'
 import { is } from '../../figma/helpers'

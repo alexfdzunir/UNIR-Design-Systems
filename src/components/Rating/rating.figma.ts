@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=290-11082
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/rating/rating.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Rating/index.ts
 // component=Rating
 import figma from 'figma'
 import { flag, is } from '../../figma/helpers'

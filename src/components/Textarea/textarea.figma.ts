@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6209-7402
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/textarea/textarea.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Textarea/index.ts
 // component=Textarea
 import figma from 'figma'
 import { attr, part } from '../../figma/helpers'

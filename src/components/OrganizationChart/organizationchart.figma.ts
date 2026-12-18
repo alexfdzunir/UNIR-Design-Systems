@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=434-25271
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/organizationchart/organizationchart.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/OrganizationChart/index.ts
 // component=OrganizationChart
 import figma from 'figma'
 import { is, part } from '../../figma/helpers'

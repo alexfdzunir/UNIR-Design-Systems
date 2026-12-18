@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=507-30666
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/dock/dock.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Dock/index.ts
 // component=Dock
 import figma from 'figma'
 

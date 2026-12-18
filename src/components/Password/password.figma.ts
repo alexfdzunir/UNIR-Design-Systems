@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=287-10430
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/password/password.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Password/index.ts
 // component=Password
 import figma from 'figma'
 import { attr, flag, is, part, prop } from '../../figma/helpers'

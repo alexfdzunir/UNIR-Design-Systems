@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=245-10195
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/cascadeselect/cascadeselect.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/CascadeSelect/index.ts
 // component=CascadeSelect
 import figma from 'figma'
 import { attr, flag, is, part, prop } from '../../figma/helpers'

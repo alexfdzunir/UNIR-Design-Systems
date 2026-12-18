@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=13219-82377
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/avatargroup/avatargroup.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Avatar/index.ts
 // component=AvatarGroup
 import figma from 'figma'
 import { isInstance } from '../../figma/helpers'

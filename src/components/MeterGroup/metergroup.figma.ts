@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6962-59067
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/metergroup/metergroup.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/MeterGroup/index.ts
 // component=MeterGroup
 import figma from 'figma'
 import { is } from '../../figma/helpers'

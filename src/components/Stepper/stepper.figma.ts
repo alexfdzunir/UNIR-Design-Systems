@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6978-73977
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/stepper/stepper.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Stepper/index.ts
 // component=Stepper
 import figma from 'figma'
 import { is, isInstance, prop } from '../../figma/helpers'

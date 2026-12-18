@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=334-12695
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/blockui/blockui.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/BlockUI/index.ts
 // component=BlockUI
 import figma from 'figma'
 

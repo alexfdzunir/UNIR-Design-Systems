@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6650-34731
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/image/image.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Image/index.ts
 // component=Image
 import figma from 'figma'
 

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=140-5820
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/radiobutton/radiobutton.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/RadioButton/index.ts
 // component=RadioButton
 import figma from 'figma'
 import { attr, flag, is } from '../../figma/helpers'

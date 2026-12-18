@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=263-10540
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/inputgroup/inputgroup.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/InputGroup/index.ts
 // component=InputGroup
 import figma from 'figma'
 import { attr, is, part } from '../../figma/helpers'

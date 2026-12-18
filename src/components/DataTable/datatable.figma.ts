@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=13683-34054
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/table/table.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/DataTable/index.ts
 // component=Table
 import figma from 'figma'
 import { flag, is, isInstance, part, prop } from '../../figma/helpers'

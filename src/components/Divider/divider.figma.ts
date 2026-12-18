@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=302-11810
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/divider/divider.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Divider/index.ts
 // component=Divider
 import figma from 'figma'
 import { attr, is, part } from '../../figma/helpers'

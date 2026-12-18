@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=11857-29312
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/select/select.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Select/index.ts
 // component=Select
 import figma from 'figma'
 import { selectTemplate } from '../../figma/templates/select'

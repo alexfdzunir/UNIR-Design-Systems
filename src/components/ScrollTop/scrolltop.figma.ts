@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=373-13099
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/scrolltop/scrolltop.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ScrollTop/index.ts
 // component=ScrollTop
 import figma from 'figma'
 import { is } from '../../figma/helpers'

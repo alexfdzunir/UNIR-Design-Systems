@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=605-37190
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/popover/popover.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Popover/index.ts
 // component=Popover
 import figma from 'figma'
 

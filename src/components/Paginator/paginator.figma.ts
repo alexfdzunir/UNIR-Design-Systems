@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=599-33074
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/paginator/paginator.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Paginator/index.ts
 // component=Paginator
 import figma from 'figma'
 import { is } from '../../figma/helpers'

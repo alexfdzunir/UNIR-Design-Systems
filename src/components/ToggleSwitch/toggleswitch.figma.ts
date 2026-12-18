@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=260-11899
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/toggleswitch/toggleswitch.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ToggleSwitch/index.ts
 // component=ToggleSwitch
 import figma from 'figma'
 import { flag, is } from '../../figma/helpers'

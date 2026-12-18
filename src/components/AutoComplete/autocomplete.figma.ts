@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6047-9515
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/autocomplete/autocomplete.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/AutoComplete/index.ts
 // component=AutoComplete
 import figma from 'figma'
 import { attr, flag, is, part } from '../../figma/helpers'

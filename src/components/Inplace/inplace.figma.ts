@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=340-12980
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/inplace/inplace.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Inplace/index.ts
 // component=Inplace
 import figma from 'figma'
 import { part } from '../../figma/helpers'

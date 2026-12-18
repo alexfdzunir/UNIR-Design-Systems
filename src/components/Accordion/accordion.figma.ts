@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=232-9351
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/accordion/accordion.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Accordion/index.ts
 // component=Accordion
 import figma from 'figma'
 import { flag, is, isInstance, part, prop } from '../../figma/helpers'

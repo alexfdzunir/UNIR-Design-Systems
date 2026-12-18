@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6598-27869
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/menubar/menubar.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Menubar/index.ts
 // component=Menubar
 import figma from 'figma'
 

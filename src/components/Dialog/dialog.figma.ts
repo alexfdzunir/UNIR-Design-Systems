@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=243-9556
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/dialog/dialog.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Dialog/index.ts
 // component=Dialog
 import figma from 'figma'
 import { is, isInstance, prop, slotCode, text } from '../../figma/helpers'

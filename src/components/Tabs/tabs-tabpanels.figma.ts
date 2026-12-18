@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6555-1638
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/tabs/tabs.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Tabs/index.ts
 // component=TabPanels
 import figma from 'figma'
 import { is } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=248-9840
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/colorpicker/colorpicker.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ColorPicker/index.ts
 // component=ColorPicker
 import figma from 'figma'
 import { flag, is } from '../../figma/helpers'

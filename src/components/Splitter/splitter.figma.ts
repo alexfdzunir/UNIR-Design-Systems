@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=313-12050
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/splitter/splitter.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Splitter/index.ts
 // component=Splitter
 import figma from 'figma'
 import { is } from '../../figma/helpers'

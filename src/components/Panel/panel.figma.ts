@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=229-10217
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/panel/panel.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Panel/index.ts
 // component=Panel
 import figma from 'figma'
 import { is, part, slotCode, swapIcon } from '../../figma/helpers'

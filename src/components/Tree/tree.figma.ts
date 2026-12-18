@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=422-22831
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/tree/tree.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Tree/index.ts
 // component=Tree
 import figma from 'figma'
 import { flag, is, part } from '../../figma/helpers'

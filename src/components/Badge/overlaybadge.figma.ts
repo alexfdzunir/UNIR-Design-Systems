@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6998-92179
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/overlaybadge/overlaybadge.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Badge/index.ts
 // component=OverlayBadge
 import figma from 'figma'
 import { attr } from '../../figma/helpers'

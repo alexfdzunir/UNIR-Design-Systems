@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=12407-28953
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/datepicker/datepicker.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/DatePicker/index.ts
 // component=DatePicker
 import figma from 'figma'
 import { flag, is, part, prop } from '../../figma/helpers'

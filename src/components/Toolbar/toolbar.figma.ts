@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=13779-84262
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/toolbar/toolbar.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Toolbar/index.ts
 // component=Toolbar
 import figma from 'figma'
 import { isInstance, prop, swapIcon } from '../../figma/helpers'

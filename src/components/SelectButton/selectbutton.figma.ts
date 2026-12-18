@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=191-6703
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/selectbutton/selectbutton.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/SelectButton/index.ts
 // component=SelectButton
 import figma from 'figma'
 import { flag, is } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=7421-323985
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/floatlabel/floatlabel.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/FloatLabel/index.ts
 // component=FloatLabel
 import figma from 'figma'
 import { is, part } from '../../figma/helpers'

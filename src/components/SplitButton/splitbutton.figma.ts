@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=223-8532
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/splitbutton/splitbutton.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/SplitButton/index.ts
 // component=SplitButton
 import figma from 'figma'
 import { attr, flag, is, part, prop, swapIcon } from '../../figma/helpers'

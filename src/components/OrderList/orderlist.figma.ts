@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6408-44516
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/orderlist/orderlist.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/OrderList/index.ts
 // component=OrderList
 import figma from 'figma'
 

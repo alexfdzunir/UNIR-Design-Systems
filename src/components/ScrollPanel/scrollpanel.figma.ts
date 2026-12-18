@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=314-12216
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/scrollpanel/scrollpanel.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ScrollPanel/index.ts
 // component=ScrollPanel
 import figma from 'figma'
 import { slotCode } from '../../figma/helpers'

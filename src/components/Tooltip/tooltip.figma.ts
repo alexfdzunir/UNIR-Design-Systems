@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=327-12832
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/tooltip/tooltip.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Tooltip/index.ts
 // component=Tooltip
 import figma from 'figma'
 import { part } from '../../figma/helpers'

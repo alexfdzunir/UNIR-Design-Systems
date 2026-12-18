@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=203-8804
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/inputnumber/inputnumber.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/InputNumber/index.ts
 // component=InputNumber
 import figma from 'figma'
 import { attr, part } from '../../figma/helpers'

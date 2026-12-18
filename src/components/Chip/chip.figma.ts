@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=334-13139
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/chip/chip.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Chip/index.ts
 // component=Chip
 import figma from 'figma'
 import { attr, flag, is, part, phIcon } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=330-13237
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/badge/badge.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Badge/index.ts
 // component=Badge
 import figma from 'figma'
 import { attr } from '../../figma/helpers'

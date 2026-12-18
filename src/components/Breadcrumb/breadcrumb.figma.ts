@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=185-6637
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/breadcrumb/breadcrumb.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Breadcrumb/index.ts
 // component=Breadcrumb
 import figma from 'figma'
 

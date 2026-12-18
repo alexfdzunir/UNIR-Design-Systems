@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=393-39252
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/message/message.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Message/index.ts
 // component=Message
 import figma from 'figma'
 import { attr, flag, swapIcon } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=367-12862
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/progressspinner/progressspinner.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ProgressSpinner/index.ts
 // component=ProgressSpinner
 import figma from 'figma'
 

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=399-20261
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/dataview/dataview.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/DataView/index.ts
 // component=DataView
 import figma from 'figma'
 const example = figma.code`<p-dataview [value]="products" [layout]="layout" [paginator]="true" [rows]="6">

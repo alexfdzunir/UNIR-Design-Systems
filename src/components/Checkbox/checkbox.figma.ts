@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=148-6321
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/checkbox/checkbox.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Checkbox/index.ts
 // component=Checkbox
 import figma from 'figma'
 import { attr, flag, is } from '../../figma/helpers'

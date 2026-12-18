@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=19254-256995
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/tabs/tabs.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Tabs/index.ts
 // component=Tabs
 import figma from 'figma'
 import { is, isInstance, part, swapIcon } from '../../figma/helpers'

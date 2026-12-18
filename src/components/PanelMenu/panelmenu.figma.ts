@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=462-27439
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/panelmenu/panelmenu.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/PanelMenu/index.ts
 // component=PanelMenu
 import figma from 'figma'
 

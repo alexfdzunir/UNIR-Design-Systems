@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=501-30399
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/carousel/carousel.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Carousel/index.ts
 // component=Carousel
 import figma from 'figma'
 import { is } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=442-29308
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/timeline/timeline.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Timeline/index.ts
 // component=Timeline
 import figma from 'figma'
 import { attr, is } from '../../figma/helpers'

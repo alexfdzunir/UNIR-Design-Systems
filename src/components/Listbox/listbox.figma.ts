@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=6212-6733
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/listbox/listbox.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Listbox/index.ts
 // component=Listbox
 import figma from 'figma'
 import { flag, is, part, prop } from '../../figma/helpers'

@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=306-11917
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/fieldset/fieldset.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Fieldset/index.ts
 // component=Fieldset
 import figma from 'figma'
 import { is, part, slotCode } from '../../figma/helpers'

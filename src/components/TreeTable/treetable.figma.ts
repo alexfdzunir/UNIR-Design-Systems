@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=427-22270
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/treetable/treetable.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/TreeTable/index.ts
 // component=TreeTable
 import figma from 'figma'
 import { part } from '../../figma/helpers'

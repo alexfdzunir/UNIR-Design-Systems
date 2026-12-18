@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=7167-15865
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/inputotp/inputotp.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/InputOtp/index.ts
 // component=InputOtp
 import figma from 'figma'
 import { attr, bind } from '../../figma/helpers'

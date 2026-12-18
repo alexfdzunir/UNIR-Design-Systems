@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=323-12317
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/confirmdialog/confirmdialog.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ConfirmDialog/index.ts
 // component=ConfirmDialog
 import figma from 'figma'
 

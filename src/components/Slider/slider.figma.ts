@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=290-12331
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/slider/slider.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Slider/index.ts
 // component=Slider
 import figma from 'figma'
 import { attr, flag, is } from '../../figma/helpers'

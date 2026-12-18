@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=452-28461
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/contextmenu/contextmenu.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/ContextMenu/index.ts
 // component=ContextMenu
 import figma from 'figma'
 

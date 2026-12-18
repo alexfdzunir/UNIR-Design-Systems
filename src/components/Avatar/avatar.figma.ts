@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=13219-82393
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/avatar/avatar.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Avatar/index.ts
 // component=Avatar
 import figma from 'figma'
 import { avatarCode } from '../../figma/templates/avatar'

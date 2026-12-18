@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=393-42317
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/toast/toast.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Toast/index.ts
 // component=Toast
 import figma from 'figma'
 import { jsText } from '../../figma/helpers'

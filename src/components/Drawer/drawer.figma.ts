@@ -1,5 +1,5 @@
 // url=<PRIMEONE>?node-id=4461-50366
-// source=https://github.com/primefaces/primeng/blob/master/packages/primeng/src/drawer/drawer.ts
+// source=https://github.com/alexfdzunir/UNIR-Design-Systems/blob/main/src/components/Drawer/index.ts
 // component=Drawer
 import figma from 'figma'
 import { is, isInstance } from '../../figma/helpers'

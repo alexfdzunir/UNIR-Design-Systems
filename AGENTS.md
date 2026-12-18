@@ -16,7 +16,7 @@ Este repositorio alberga dos sistemas de diseño de Proeduca/UNIR y las herramie
 | --- | --- |
 | `src/components/<Nombre>/` | PrimeOne: `index.ts` (reexport de PrimeNG o componente propio), `*.stories.ts`, `*.figma.ts` |
 | `src/theme/presets.ts` | Presets PrimeOne (Estudiantes, Prodi, Foundations) sobre Aura: paletas, radios, tipografía, CSS por componente |
-| `src/figma/` | Helpers de Code Connect: `helpers.ts`, `props.ts`, `templates/` (PrimeOne) y `aem.ts` (AEM) |
+| `src/figma/` | Helpers de Code Connect: `helpers.ts`, `props.ts`, `templates/` (PrimeOne), `logos/` (logos de la librería, sin componente en el repo) y `aem.ts` (AEM) |
 | `src/stories/` | Datos y helpers compartidos de las stories PrimeOne (`bind`, `demo.ts`, `data.ts`, logo UNIR) |
 | `src/aem/components/<nombre>/` | AEM: `nombre.css`, `nombre.js` si tiene comportamiento, `nombre.stories.ts`, `nombre.figma.ts` |
 | `src/aem/styles/` | `tokens.css` (variables `--aem-*`), `typography.css`, `field.css`, `menu.css`, `brand.css`, `page.css` |
@@ -101,7 +101,7 @@ El MCP de zeroheight tiene un cupo de 500 llamadas al mes compartido por todo el
 ## Code Connect
 
 ```bash
-npm run figma:parse          # valida PrimeOne (127 plantillas)
+npm run figma:parse          # valida PrimeOne (288 plantillas)
 npm run figma:parse:aem      # valida AEM (56 plantillas)
 FIGMA_ACCESS_TOKEN=<token> npm run figma:publish
 FIGMA_ACCESS_TOKEN=<token> npm run figma:publish:aem -- -f src/aem/components/hero/hero.figma.ts ...
